@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Guida completa CarCode: installazione Windows da 8.5.7 in poi, installazione pulita, licenza, archivio Google, Scanner, Pack, notifiche, verifica, errori e rollback.">
+<title>Guida installazione e attivazione | CarCode Sync</title>
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="stylesheet" href="assets/stile.css?v=restyling-20261217">
+<link rel="canonical" href="https://carcode-sync.github.io/guida-installazione-attivazione.html">
+<meta name="theme-color" content="#0b1423">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="CarCode Sync">
+<meta property="og:title" content="Guida installazione e attivazione | CarCode Sync">
+<meta property="og:description" content="Installazione, licenza, archivio Google, Scanner, Pack, notifiche, verifica ed errori: la guida completa CarCode.">
+<meta property="og:url" content="https://carcode-sync.github.io/guida-installazione-attivazione.html">
+<meta property="og:image" content="https://carcode-sync.github.io/assets/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+.guide{max-width:920px}.guide h2{margin-top:54px}.guide h3{margin-top:30px}.guide p,.guide li{color:#c6d3e4}.guide li{margin-bottom:7px}.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 26px}.toc ol{columns:2;column-gap:42px;margin-bottom:0}.toc li{break-inside:avoid}.steps{counter-reset:step;list-style:none;padding:0}.steps>li{counter-increment:step;position:relative;padding:18px 20px 18px 72px;margin:14px 0;background:var(--panel);border:1px solid var(--line);border-radius:13px}.steps>li:before{content:counter(step);position:absolute;left:18px;top:18px;width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:#203653;border:1px solid #43658b;color:var(--gold);font-weight:800}.steps h3{margin:0 0 7px}.ok{border-color:#2f6b4c;background:#142b22;color:#c9f2d8}.warn{border-color:#8c7045;background:#241f1a;color:#f0dbb9}.danger{border-color:#8c4545;background:#2b1717;color:#f2c9c9}.callout{border:1px solid;border-radius:11px;padding:16px 18px;margin:20px 0}.callout p{margin:0}.check{list-style:none;padding:0}.check li{padding:10px 13px;margin:8px 0;background:var(--panel);border:1px solid var(--line);border-radius:10px}.check b{color:#57c785}.kbd{display:inline-block;padding:1px 7px;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;background:#0a1220;color:var(--text);font-weight:700}@media(max-width:760px){.toc ol{columns:1}.steps>li{padding:16px 16px 16px 62px}.steps>li:before{left:13px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+<header><div class="wrap nav"><a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="40" height="40">CarCode Sync</a><nav aria-label="Menu principale"><a href="index.html">Home</a><a href="applicazioni.html">Applicazioni</a><a href="hybrid.html">Hybrid</a><a href="funzionalita.html">Funzionalità</a><a href="come-funziona.html">Come funziona</a><a href="come-si-inizia.html">Come si inizia</a><a href="richiedi-attivazione.html">Licenze</a><a href="contatti.html">Contatti</a></nav></div></header>
+<main id="contenuto">
+<section class="subhead"><div class="wrap"><p class="eyebrow">Guida completa</p><h1>Installazione e attivazione CarCode.</h1><p class="lead">Windows, licenza, archivio Google aziendale, Scanner, Pack e notifiche: segui i passaggi nell’ordine. Non disinstallare CarCode per aggiornarlo e non inviare mai password, OTP o token in chat o via email.</p><div class="actions"><a class="btn" href="applicazioni.html">Scarica le applicazioni</a><a class="btn secondary" href="richiedi-attivazione.html">Licenze e attivazione</a></div></div></section>
+<section class="section top-tight"><div class="wrap guide">
+<nav class="toc" aria-label="Indice della guida"><h2 style="margin-top:0">Indice</h2><ol>
+<li><a href="#prima">Prima di iniziare</a></li><li><a href="#windows-aggiornamento">Aggiornare Windows da 8.5.7 in poi</a></li><li><a href="#windows-pulita">Installazione Windows pulita</a></li><li><a href="#smartscreen">SmartScreen e antivirus</a></li><li><a href="#licenza">Licenza, richiesta e OTP</a></li><li><a href="#google">Archivio Google aziendale</a></li><li><a href="#scanner">Collegare Scanner</a></li><li><a href="#pack">Collegare Pack</a></li><li><a href="#notifiche">Centro notifiche</a></li><li><a href="#verifica">Verifica completa</a></li><li><a href="#errori">Errori frequenti</a></li><li><a href="#rollback">Rollback e recupero</a></li><li><a href="#sicurezza">Sicurezza e privacy</a></li><li><a href="#supporto">Supporto</a></li>
+</ol></nav>
+
+<h2 id="prima">1. Prima di iniziare</h2>
+<p>CarCode è composto da <strong>CarCode+ Windows</strong>, centro operativo; <strong>CarCode Scanner</strong>, palmare Android per il prelievo; <strong>CarCode Pack</strong>, postazione orizzontale per controllo finale, colli ed etichetta. Ogni azienda usa il proprio archivio Google completo degli ordini e soltanto i dispositivi autorizzati per quella azienda.</p>
+<ul class="check">
+<li><b>✓ PC Windows</b> con connessione Internet e spazio libero sufficiente per pacchetto, backup e PDF.</li>
+<li><b>✓ Account Google aziendale</b> da usare per l’archivio ordini dell’azienda. Non usare l’account personale di un’altra azienda.</li>
+<li><b>✓ Telefono o tablet Android</b> per Scanner; tablet o telefono ruotabile in orizzontale per Pack.</li>
+<li><b>✓ Licenza aziendale</b>: primi 3 anni gratuiti dall’attivazione, poi 150 € all’anno; limiti standard 2 PC Windows, 3 Scanner e 1 Pack, ampliabili dall’amministratore.</li>
+<li><b>✓ Tempo senza interruzioni</b>: chiudi CarCode prima dell’aggiornamento e lascia completare backup, installazione e prima sincronizzazione.</li>
+</ul>
+<div class="callout warn"><p><strong>Regola fondamentale:</strong> per aggiornare non disinstallare CarCode, non cancellare le sue cartelle e non rimuovere Scanner o Pack dal telefono. L’aggiornamento sopra la versione esistente preserva attivazione, configurazioni e dati.</p></div>
+
+<h2 id="windows-aggiornamento">2. Aggiornare CarCode+ Windows da 8.5.7 in poi</h2>
+<p>Il pacchetto Windows è <strong>cumulativo</strong>: aggiorna direttamente da <strong>8.5.7 e da ogni versione successiva</strong> senza installare una alla volta le versioni intermedie. Lo stesso ZIP contiene anche l’installazione pulita per computer senza CarCode.</p>
+<ol class="steps">
+<li><h3>Scarica lo ZIP completo</h3><p>Da <a href="applicazioni.html">Applicazioni e download</a> scarica il pacchetto CarCode+ Windows più recente (versione pubblicata 8.5.49). Non usare vecchi ZIP salvati sul PC se non sai quale versione contengono.</p></li>
+<li><h3>Chiudi CarCode</h3><p>Salva il lavoro, chiudi CarCode+ e attendi che eventuali sincronizzazioni o stampe siano terminate. Non forzare la chiusura durante un’elaborazione, salvo blocco totale.</p></li>
+<li><h3>Estrai tutto lo ZIP</h3><p>Clic destro sul file scaricato → <strong>Estrai tutto</strong>. Apri la cartella estratta: non avviare i file direttamente dall’interno dello ZIP.</p></li>
+<li><h3>Avvia l’aggiornamento</h3><p>Fai doppio clic su <code>1 - Aggiorna CarCode esistente.bat</code>. In alternativa usa <code>Avvia installazione CarCode.bat</code> e scegli l’aggiornamento di CarCode esistente.</p></li>
+<li><h3>Lascia completare backup e verifica</h3><p>L’installer verifica versione e componenti, crea un backup preventivo e aggiorna i file. Non spegnere il PC, non chiudere la finestra e non avviare una seconda installazione contemporaneamente.</p></li>
+<li><h3>Riapri CarCode</h3><p>Controlla che versione, azienda, licenza, configurazioni Google, regole, SKU e ordini siano presenti. Se compare la scelta archivio, segui la sezione Google senza creare duplicati.</p></li>
+</ol>
+<div class="callout ok"><p><strong>Risultato corretto:</strong> nuova versione installata, licenza ancora attiva, dati e configurazioni preservati, nessun bisogno di una nuova attivazione solo per l’aggiornamento.</p></div>
+
+<h2 id="windows-pulita">3. Installazione Windows pulita</h2>
+<p>Usa questa procedura solo su un computer che non ha mai avuto CarCode oppure quando l’assistenza te la indica espressamente.</p>
+<ol class="steps">
+<li><h3>Scarica ed estrai lo ZIP completo</h3><p>Estrai tutto in una cartella locale, per esempio sul Desktop o in Download. Evita cartelle sincronizzate o di rete durante l’installazione.</p></li>
+<li><h3>Avvia l’installazione da zero</h3><p>Fai doppio clic su <code>2 - Installa CarCode da zero.bat</code>. Se Windows chiede conferma, verifica che il file provenga dal download CarCode e consenti.</p></li>
+<li><h3>Completa la prima apertura</h3><p>Apri CarCode+ dal collegamento creato. Alla prima configurazione scegli richiesta licenza oppure inserisci il codice OTP se l’amministratore te lo ha già generato per quella postazione.</p></li>
+<li><h3>Collega l’archivio aziendale</h3><p>Segui la procedura Google guidata: archivio già esistente oppure creazione automatica. Non collegare l’archivio di un’altra azienda.</p></li>
+</ol>
+
+<h2 id="smartscreen">4. SmartScreen, antivirus e file bloccati</h2>
+<p>Windows può mostrare <strong>“Windows ha protetto il PC”</strong> per programmi scaricati da Internet. È un avviso di reputazione, non automaticamente la prova che il file sia pericoloso.</p>
+<ol>
+<li>Verifica di aver scaricato lo ZIP dal sito CarCode o da un collegamento fornito dall’amministratore.</li>
+<li>Se il nome del file e la provenienza sono corretti, premi <strong>Ulteriori informazioni</strong>, poi <strong>Esegui comunque</strong>.</li>
+<li>Se l’antivirus mette in quarantena un componente, non disattivare tutto l’antivirus. Annota nome file e messaggio, conserva lo ZIP originale e contatta il supporto.</li>
+<li>Se lo ZIP è bloccato, clic destro → <strong>Proprietà</strong> → se presente seleziona <strong>Annulla blocco</strong> → OK, quindi estrai di nuovo tutto.</li>
+<li>Non scaricare copie da siti sconosciuti e non accettare file modificati inviati da terzi.</li>
+</ol>
+
+<h2 id="licenza">5. Licenza, richiesta di attivazione e OTP</h2>
+<h3>Se non hai ancora una licenza</h3>
+<ol>
+<li>Apri CarCode+ Windows e scegli <strong>Richiedi licenza</strong> oppure compila la <a href="richiedi-attivazione.html">richiesta attivazione</a>.</li>
+<li>Inserisci azienda, richiedente ed email corretta. L’email riceverà conferma e guida dopo l’approvazione.</li>
+<li>Lascia CarCode+ aperto: la richiesta resta in attesa finché l’amministratore la accetta o la rifiuta da Attivatore.</li>
+<li>Se viene accettata, entro pochi minuti Windows riceve l’esito e completa l’attivazione. L’email di ringraziamento non contiene OTP, password o token.</li>
+<li>Se viene rifiutata o scade, CarCode mostra l’esito; correggi i dati o contatta l’amministratore prima di inviare una nuova richiesta.</li>
+</ol>
+<h3>Se hai già un OTP Windows</h3>
+<ol>
+<li>Inserisci il codice solo nella schermata di attivazione CarCode+ del PC corretto.</li>
+<li>Il codice è personale, monouso e con scadenza: non fotografarlo, non inoltrarlo e non scriverlo in chat.</li>
+<li>Se risulta scaduto, già usato o per un’altra postazione, chiedi all’amministratore di generarne uno nuovo; non riprovare lo stesso codice molte volte.</li>
+</ol>
+<div class="callout danger"><p><strong>CarCode non chiede OTP via email, telefono o chat.</strong> Se qualcuno te lo chiede, non fornirlo e segnalalo all’amministratore.</p></div>
+
+<h2 id="google">6. Archivio Google aziendale</h2>
+<p>Google ospita l’archivio ordini completo dell’azienda: Windows vi invia gli ordini e Scanner e Pack li ricevono da lì, anche a Windows spento. La prima configurazione chiede se l’archivio esiste già oppure se CarCode deve crearlo.</p>
+<h3>Caso A — Ho già un archivio</h3>
+<ol>
+<li>Scegli <strong>Ho già un archivio</strong>.</li>
+<li>Accedi con l’account Google aziendale proprietario o autorizzato per quell’archivio.</li>
+<li>CarCode verifica foglio, script e collegamento senza duplicare o ricreare l’archivio.</li>
+<li>Se non riesce a identificarlo con sicurezza, non indovina e non collega un’altra azienda: segui la selezione/verifica guidata una sola volta.</li>
+</ol>
+<h3>Caso B — Crea automaticamente il mio archivio</h3>
+<ol>
+<li>Scegli <strong>Crea automaticamente il mio archivio</strong>.</li>
+<li>Accedi con l’account Google aziendale e concedi i permessi richiesti per creare foglio, script e archivio ordini.</li>
+<li>CarCode crea e collega le strutture, poi verifica lo stato. Se interrompi, alla riapertura riprende dai passaggi completati senza duplicare.</li>
+</ol>
+<h3>Consenso Google e app non verificata</h3>
+<p>Google può mostrare una schermata rossa <strong>“Google hasn’t verified this app”</strong> finché la verifica OAuth di CarCode Sync non è completata. Se stai usando il tuo account aziendale, riconosci l’app CarCode Sync e l’amministratore ti ha indicato di proseguire, scegli il collegamento per continuare verso CarCode Sync e poi <strong>Consenti</strong>. Se app, account o richiesta non corrispondono, premi <strong>Back to safety</strong> e contatta il supporto.</p>
+<h3>Apps Script da abilitare</h3>
+<p>Se CarCode segnala che manca l’abilitazione Apps Script, premi il pulsante guidato oppure apri <a href="https://script.google.com/home/usersettings" rel="noopener noreferrer">Impostazioni Google Apps Script</a> con lo stesso account aziendale, attiva l’interruttore dell’API Apps Script, torna in CarCode e premi <strong>Ho attivato, continua</strong> o <strong>Riprova collegamento archivio</strong>. È un’impostazione dell’account Google: CarCode non può attivarla in silenzio al posto tuo.</p>
+<div class="callout ok"><p><strong>Stato corretto:</strong> CarCode mostra <strong>COLLEGATO E VERIFICATO</strong>. La sola sincronizzazione SKU/zone non basta: deve risultare verificato anche il collegamento archivio palmari.</p></div>
+
+<h2 id="scanner">7. Collegare CarCode Scanner</h2>
+<ol class="steps">
+<li><h3>Installa o aggiorna l’APK</h3><p>Scarica Scanner dal sito e installalo sopra la versione esistente. Non disinstallarlo: aggiornando conservi attivazione e dati. Se Android chiede il permesso di installare da browser/file, concedilo solo per quel download CarCode.</p></li>
+<li><h3>Genera l’OTP da Windows</h3><p>In CarCode+, dopo che l’archivio risulta collegato e verificato, apri <strong>Dispositivi → Palmari/Scanner</strong> e genera un nuovo OTP per quel dispositivo.</p></li>
+<li><h3>Inserisci l’OTP in Scanner</h3><p>Apri Scanner e inserisci il codice una sola volta. Non serve incollare link Google, password o indirizzi archivio: l’OTP collega automaticamente dispositivo, azienda e archivio corretti.</p></li>
+<li><h3>Sincronizza</h3><p>Premi <strong>Sincronizza ora</strong>. Controlla che licenza e archivio risultino collegati, poi invia un ordine di prova da Windows e verifica che arrivi solo su quel palmare.</p></li>
+<li><h3>Permessi Android</h3><p>Consenti fotocamera per la scansione e notifiche se vuoi gli avvisi. Se neghi la fotocamera, puoi riabilitarla da Impostazioni Android → App → CarCode Scanner → Autorizzazioni.</p></li>
+</ol>
+
+<h2 id="pack">8. Collegare CarCode Pack</h2>
+<ol class="steps">
+<li><h3>Installa o aggiorna l’APK</h3><p>Installa Pack sopra la versione esistente, senza disinstallare. Pack usa l’icona scatola blu con spunta verde e funziona in <strong>orizzontale obbligatorio</strong>.</p></li>
+<li><h3>Genera l’OTP Pack</h3><p>Da Windows o Attivatore genera un OTP specifico per Pack. Un OTP Scanner non deve essere usato per Pack e viceversa.</p></li>
+<li><h3>Attiva e sincronizza</h3><p>Inserisci l’OTP in Pack, premi <strong>Sincronizza ora</strong> e verifica azienda, archivio, postazione e stampante registrata.</p></li>
+<li><h3>Prova il flusso</h3><p>Completa un ordine in Scanner, controlla che compaia in Pack, verifica articoli/quantità/colli, etichetta, eventuali anomalie e chiusura. Controlla anche la segnalazione <strong>DOPPIO ORDINE</strong> quando presente.</p></li>
+</ol>
+
+<h2 id="notifiche">9. Centro notifiche</h2>
+<p>La campanella raccoglie problemi e novità senza trasformare ogni evento in un popup.</p>
+<ul>
+<li><strong>Windows:</strong> Da fare, Novità, Salute e Storico; licenza, Google/archivio, Scanner, Pack, PDF, duplicati, SKU, zone, stampa, backup, aggiornamenti, marketplace e spedizioni quando collegati.</li>
+<li><strong>Scanner:</strong> nuovi ordini, urgenti/PRIME, modifiche, archivio o sincronizzazione, aggiornamenti e messaggi operativi.</li>
+<li><strong>Pack:</strong> ordini pronti, doppio ordine, anomalie, stampante, etichetta, collo chiuso, sincronizzazione, aggiornamenti e messaggi.</li>
+<li><strong>Attivatore:</strong> richieste licenza da accettare/rifiutare, scadenze, sospensioni, posti, versioni e salute aggregata, senza contenuti ordini o dati clienti.</li>
+<li><strong>Salute:</strong> riepilogo periodico; se tutto è corretto arriva una conferma verde, altrimenti trovi problemi e azioni da compiere.</li>
+<li><strong>Gestione:</strong> letto, presa in carico, risolto, rimanda, filtri e ricerca. Segnare come letto non risolve un problema ancora aperto.</li>
+</ul>
+<p>Consenti le notifiche Android se vuoi gli avvisi sul dispositivo. Senza push attivo, la campanella si aggiorna con sincronizzazione automatica o <strong>Sincronizza ora</strong>.</p>
+
+<h2 id="verifica">10. Verifica completa prima di lavorare</h2>
+<ul class="check">
+<li><b>✓ Windows</b> mostra versione aggiornata, azienda corretta e licenza attiva.</li>
+<li><b>✓ Archivio Google</b> mostra COLLEGATO E VERIFICATO, non soltanto SKU/zone sincronizzati.</li>
+<li><b>✓ Scanner</b> mostra licenza attiva, archivio collegato, ultima sincronizzazione recente e ordini di prova ricevuti.</li>
+<li><b>✓ Pack</b> è orizzontale, mostra la stessa azienda, riceve l’ordine completato e vede stampante/etichetta corrette.</li>
+<li><b>✓ Isolamento</b>: un ordine di prova arriva solo ai dispositivi della propria azienda.</li>
+<li><b>✓ Notifiche</b>: campanella e badge si aggiornano; un problema risolto esce da “Da fare”.</li>
+<li><b>✓ Backup</b>: sai dove si trova il backup preventivo e non hai cancellato ZIP, dati o vecchie versioni prima della prova reale.</li>
+</ul>
+
+<h2 id="errori">11. Errori frequenti</h2>
+<div class="faq">
+<details><summary>L’installer dice “Versione non gestibile”</summary><p>Stai usando un pacchetto vecchio o una versione fuori dal percorso supportato. Scarica lo ZIP completo più recente: aggiorna cumulativamente da 8.5.7 in poi. Non disinstallare e non cancellare dati; invia al supporto versione attuale e messaggio esatto.</p></details>
+<details><summary>Windows è aggiornato ma Scanner non riceve ordini</summary><p>Licenza attiva non significa archivio collegato. In Windows verifica <strong>COLLEGATO E VERIFICATO</strong>; in Scanner controlla stato archivio e premi <strong>Sincronizza ora</strong>. Se Scanner dice “archivio da collegare”, completa prima il collegamento Google in Windows: un nuovo OTP da solo non crea l’archivio.</p></details>
+<details><summary>Google chiede consenso o mostra app non verificata</summary><p>Controlla account aziendale e nome app CarCode Sync. Se corrisponde e l’amministratore conferma, continua e consenti. Se hai premuto “Back to safety” o negato i permessi, riprova il collegamento archivio da Windows.</p></details>
+<details><summary>Apps Script non è abilitato</summary><p>Attiva l’API Apps Script nelle impostazioni dell’account Google aziendale, poi torna in CarCode e riprova. Usa lo stesso account scelto per l’archivio.</p></details>
+<details><summary>OTP scaduto, già usato o non valido</summary><p>Genera un nuovo OTP per il dispositivo e ruolo corretti. Non riutilizzare codici vecchi e non usare OTP Scanner in Pack o viceversa.</p></details>
+<details><summary>Android blocca l’APK</summary><p>Consenti temporaneamente l’installazione dall’app usata per aprire il download, verifica che l’APK provenga dal sito CarCode e installa sopra la versione esistente. Se Android segnala firma diversa, fermati e contatta il supporto: non disinstallare per forzare.</p></details>
+<details><summary>Pack è verticale o stampante/etichetta non risponde</summary><p>Ruota il dispositivo: Pack è progettato in orizzontale. Controlla postazione e stampante registrate, connessione, carta/etichette e stato nella campanella. Non chiudere manualmente un collo se etichetta o verifica non sono confermate.</p></details>
+<details><summary>CarCode sembra bloccato</summary><p>Attendi il completamento dell’operazione e osserva timer/stato. Usa Annulla/X se presente. Non premere ripetutamente lo stesso pulsante. Se devi forzare la chiusura, riapri CarCode, controlla modalità protetta/diagnostica ed esporta la diagnostica prima di riprovare.</p></details>
+<details><summary>Le notifiche non arrivano</summary><p>Controlla permesso notifiche Android, sincronizzazione, stato archivio e campanella in-app. In Attivatore verifica che gli avvisi richieste licenza siano attivi. Le notifiche non devono contenere OTP o dati clienti.</p></details>
+</div>
+
+<h2 id="rollback">12. Rollback e recupero</h2>
+<ol>
+<li>Se l’aggiornamento si interrompe, non disinstallare e non cancellare cartelle: conserva ZIP, log e backup preventivo.</li>
+<li>Riapri CarCode e verifica versione, licenza e dati. Se l’installer propone ripristino/rollback, usalo una sola volta e lascia completare.</li>
+<li>Se Windows non si avvia, esporta o conserva diagnostica e log indicati dall’app, poi contatta il supporto con versione precedente, versione installata e messaggio esatto.</li>
+<li>Per Scanner/Pack, non cancellare dati app come prima soluzione: un aggiornamento firmato correttamente deve installarsi sopra la versione precedente preservando attivazione.</li>
+<li>Non ripristinare backup di un’altra azienda e non copiare archivi/token tra aziende.</li>
+</ol>
+
+<h2 id="sicurezza">13. Sicurezza e privacy</h2>
+<ul>
+<li>Ogni azienda ha il proprio archivio Google; Scanner e Pack si collegano solo tramite OTP legato ad azienda, archivio, ruolo e dispositivo.</li>
+<li>Non condividere OTP, password Google, token, chiavi amministratore o file di firma.</li>
+<li>Usa account Google aziendali, password robuste e verifica in due passaggi.</li>
+<li>Revoca subito dispositivi persi, sostituiti o non più autorizzati.</li>
+<li>Scarica aggiornamenti solo dal sito CarCode o da collegamenti forniti dall’amministratore.</li>
+<li>Le email automatiche di approvazione non contengono OTP, password o token.</li>
+<li>Per supporto invia solo azienda, app, versione, stato mostrato e diagnostica ripulita: mai dati personali degli acquirenti.</li>
+</ul>
+
+<h2 id="supporto">14. Supporto</h2>
+<p>Prima di scrivere, annota: azienda, applicazione, versione, dispositivo, passaggio in cui ti sei fermato, messaggio esatto e stato licenza/archivio. Se possibile allega una foto della schermata senza OTP, password o dati clienti.</p>
+<div class="actions"><a class="btn" href="contatti.html">Contatta il supporto</a><a class="btn secondary" href="applicazioni.html">Applicazioni e download</a><a class="btn secondary" href="richiedi-attivazione.html">Licenze</a></div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap footgrid"><div><a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="40" height="40">CarCode Sync</a><p class="fine">© 2026 CarCode Sync · Progetto software indipendente</p><p class="fine">Sito informativo · Nessun acquisto o pagamento online</p></div><nav class="footlinks" aria-label="Informazioni"><a href="come-si-inizia.html">Come si inizia</a><a href="guida-installazione-attivazione.html" aria-current="page">Guida installazione</a><a href="progetto.html">Il progetto</a><a href="attivatore.html">Attivatore</a><a href="contatti.html">Assistenza</a><a href="privacy.html">Privacy</a><a href="termini.html">Termini</a></nav></div></footer>
+</body>
+</html>
