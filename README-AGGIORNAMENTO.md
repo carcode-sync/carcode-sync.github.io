@@ -110,7 +110,7 @@ Lo ZIP esclude `.git` e file temporanei, ma include `.nojekyll` e il file di ver
 
 ## Allineamento del 17 dicembre 2026
 
-- Windows Classic pubblicato: **8.5.49**, verificato nella release Latest. Le versioni Classic 8.5.62–8.5.67 non sono più disponibili; 8.5.84 Classic è locale. La build distinta `8.5.84-hybrid.5` risulta nel repository privato Hybrid, con accesso riservato.
+- Windows Classic pubblicato: **8.5.49**, verificato nella release Latest. Le versioni Classic 8.5.62–8.5.67 non sono più disponibili; 8.5.84 Classic è locale. La build distinta `8.5.84-hybrid.5` risulta nel canale Hybrid, reso pubblico il 17 dicembre 2026 su autorizzazione di Carlo.
 - Google ospita l’archivio ordini completo dell’azienda, da cui Scanner e Pack ricevono gli ordini anche a Windows spento.
 - Scanner Classic conferma tramite server; conferma locale immediata e coda offline appartengono a Scanner Hybrid.
 - Guida chiusura in sequenza: solo Pack Hybrid, non Pack Classic 1.17.
