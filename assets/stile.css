@@ -43,3 +43,7 @@ img{max-width:100%;height:auto}.feature-img,.app-image-link img,.scene img{heigh
 @media print{body{background:white;color:#111}.panel,.branch,.download-panel{background:white;color:#111}.panel p,.branch p,.fine,.lead{color:#333}}
 
 .product-visual img{height:240px;aspect-ratio:auto;object-fit:contain;object-position:center;background:radial-gradient(ellipse at 50% 40%,#203750,#0b1423 76%)}.hero-photo .photo-cover{max-width:100%;object-position:72% center}.app-figure a{display:block}.app-figure a:focus-visible{outline-offset:3px}.app-figure a:hover img{border-color:#91bfff}.product-copy [data-carcode-download]{margin:16px 0 0}.product-copy [data-carcode-download] .fine{margin-top:8px}.photo-cover{max-width:100%}@media(max-width:760px){.product-visual img{height:clamp(180px,62vw,250px)}.hero-photo .photo-cover{max-width:100%;height:auto}.hero-photo figure{max-width:560px;margin:0 auto}}
+
+/* Banner video homepage (2026-12-21) */
+.video-banner{margin:0;padding:0;background:#0b1423;line-height:0}
+.video-banner video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:88vh;object-fit:contain;background:#0b1423;border:0}
