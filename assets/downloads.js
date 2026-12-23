@@ -2,7 +2,7 @@
 const repos={windows:'CarCode-Updates',scanner:'CarCode-Scanner-Updates',pack:'CarCode-Pack-Updates',attivatore:'CarCode-Attivatore-Nuovo'};
 const formats={scanner:/\.apk$/i,pack:/\.(apk|exe|msi|zip)$/i,attivatore:/\.apk$/i};
 const unavailable='Nessun pacchetto pubblicato verificato in questo momento.';
-const networkError='Verifica automatica non riuscita. Consulta le release pubbliche oppure riprova.';
+const networkError='Verifica automatica non riuscita. Riprova tra poco.';
 function assetFor(data, app, name){
  const prefix='https://github.com/carlorelli97/'+repos[app]+'/releases/download/'+encodeURIComponent(data.tag_name)+'/';
  return (Array.isArray(data.assets)?data.assets:[]).find(a=>a&&typeof a.name==='string'&&name(a.name)&&Number.isSafeInteger(a.size)&&a.size>0&&a.browser_download_url===prefix+encodeURIComponent(a.name));
@@ -34,5 +34,5 @@ document.querySelectorAll('[data-carcode-download]').forEach(async el=>{
   a.textContent=app==='windows'?'Scarica pacchetto Windows':'Scarica pacchetto pubblicato';
   a.rel='noopener noreferrer';a.setAttribute('download','');
   el.replaceChildren(a,para('Versione '+result.tag+' · '+result.asset.name+(app==='windows'?' · Controlla le istruzioni della release prima di installare o aggiornare.':'')));
- }catch(err){el.replaceChildren(para(networkError));if(app!=='attivatore'&&repos[app]){const a=document.createElement('a');a.className='more';a.href='https://github.com/carlorelli97/'+repos[app]+'/releases';a.textContent='Consulta le release pubbliche';el.append(a);}}
+ }catch(err){el.replaceChildren(para(networkError));}
 });
