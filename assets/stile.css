@@ -47,3 +47,9 @@ img{max-width:100%;height:auto}.feature-img,.app-image-link img,.scene img{heigh
 /* Banner video homepage (2026-12-21) */
 .video-banner{margin:0;padding:0;background:#0b1423;line-height:0}
 .video-banner video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:88vh;object-fit:contain;background:#0b1423;border:0}
+
+/* Seguici: loghi social con link nel footer */
+.footlinks a.social{display:inline-flex;align-items:center;gap:9px}
+.footlinks a.social svg{width:30px;height:30px;box-sizing:border-box;padding:6px;border:1.5px solid var(--gold);border-radius:9px;color:var(--gold);background:rgba(242,196,126,.07);flex:none}
+.footlinks a.social:hover{color:var(--gold)}
+.footlinks a.social:hover svg,.footlinks a.social:focus-visible svg{background:var(--gold);color:#0b1423}
