@@ -25,17 +25,27 @@
     });
     return best;
   }
-  fetch(API, { headers: { Accept: 'application/vnd.github+json' } })
-    .then(function (r) { if (!r.ok) throw new Error('canale non verificabile'); return r.json(); })
-    .then(function (releases) {
-      if (!Array.isArray(releases)) return;
-      var urls = {};
-      LINEE.forEach(function (l) { urls[l.nome] = migliore(releases, l); });
-      document.querySelectorAll('a[href*="CarCode-Hybrid-Updates/releases/download/"]').forEach(function (a) {
-        for (var i = 0; i < LINEE.length; i++) {
-          if (LINEE[i].href.test(a.getAttribute('href') || '') && urls[LINEE[i].nome]) { a.href = urls[LINEE[i].nome]; break; }
-        }
+  function applica(releases) {
+    var urls = {};
+    LINEE.forEach(function (l) { urls[l.nome] = migliore(releases, l); });
+    document.querySelectorAll('a[href*="CarCode-Hybrid-Updates/releases/download/"]').forEach(function (a) {
+      for (var i = 0; i < LINEE.length; i++) {
+        if (LINEE[i].href.test(a.getAttribute('href') || '') && urls[LINEE[i].nome]) { a.href = urls[LINEE[i].nome]; break; }
+      }
+    });
+    return LINEE.every(function (l) { return !!urls[l.nome]; });
+  }
+  /* Sfoglia fino a 3 pagine del canale: con tante uscite, l'ultima di una
+     linea puo' finire oltre le prime 100 e non deve restare indietro. */
+  function carica(pagina, raccolte) {
+    return fetch(API + '&page=' + pagina, { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { if (!r.ok) throw new Error('canale non verificabile'); return r.json(); })
+      .then(function (releases) {
+        if (!Array.isArray(releases)) return;
+        var tutte = raccolte.concat(releases);
+        if (applica(tutte) || releases.length < 100 || pagina >= 3) return;
+        return carica(pagina + 1, tutte);
       });
-    })
-    .catch(function () { /* restano i collegamenti scritti nelle pagine */ });
+  }
+  carica(1, []).catch(function () { /* restano i collegamenti scritti nelle pagine */ });
 })();
