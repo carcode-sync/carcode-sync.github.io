@@ -22,7 +22,7 @@ async function releaseFor(app){
  }else{
   asset=assetFor(data,app,n=>formats[app].test(n));
  }
- return asset?{tag:data.tag_name,asset}:null;
+ return asset?{asset}:null;
 }
 function para(text){const p=document.createElement('p');p.className='fine';p.textContent=text;return p;}
 document.querySelectorAll('[data-carcode-download]').forEach(async el=>{
@@ -33,6 +33,6 @@ document.querySelectorAll('[data-carcode-download]').forEach(async el=>{
   const a=document.createElement('a');a.className='btn';a.href=result.asset.browser_download_url;
   a.textContent=app==='windows'?'Scarica pacchetto Windows':'Scarica pacchetto pubblicato';
   a.rel='noopener noreferrer';a.setAttribute('download','');
-  el.replaceChildren(a,para('Versione '+result.tag+' · '+result.asset.name+(app==='windows'?' · Controlla le istruzioni della release prima di installare o aggiornare.':'')));
+  if(app==='windows'){el.replaceChildren(a,para('Controlla le istruzioni prima di installare o aggiornare.'));}else{el.replaceChildren(a);}
  }catch(err){el.replaceChildren(para(networkError));}
 });
