@@ -283,6 +283,11 @@
     function chiedi(testo) {
       var q = String(testo || "").replace(/\s+/g, " ").trim();
       if (!q) return;
+      /* I suggerimenti servono solo per partire: al primo
+         messaggio (scritto o da chip) la barra sparisce e non
+         torna piu' per questa sessione di pagina (Carlo,
+         2026-12-27: non devono restare fissi sotto la chat). */
+      suggerimenti.style.display = "none";
       aggiungi(q, "utente", null);
       var r = carolRispondi(q);
       /* «Carol sta pensando»: bolla con i tre puntini dorati, come
