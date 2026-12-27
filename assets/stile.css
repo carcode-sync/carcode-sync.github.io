@@ -53,3 +53,11 @@ img{max-width:100%;height:auto}.feature-img,.app-image-link img,.scene img{heigh
 .footlinks a.social svg{width:30px;height:30px;box-sizing:border-box;padding:6px;border:1.5px solid var(--gold);border-radius:9px;color:var(--gold);background:rgba(242,196,126,.07);flex:none}
 .footlinks a.social:hover{color:var(--gold)}
 .footlinks a.social:hover svg,.footlinks a.social:focus-visible svg{background:var(--gold);color:#0b1423}
+
+/* Selettore lingua: alto a destra, piccolo, dorato, IT e EN affiancati (Carlo 2026-12-27) */
+.nav{position:relative}
+.lang-switch{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--gold);white-space:nowrap}
+.lang-switch a{color:var(--gold);text-decoration:none;font-size:12px;padding:2px 1px}
+.lang-switch a[aria-current="true"]{text-decoration:underline;text-underline-offset:3px}
+.lang-switch a:hover{color:#fff}
+@media(max-width:760px){.lang-switch{position:absolute;top:20px;right:0}}
