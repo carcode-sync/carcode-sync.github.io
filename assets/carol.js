@@ -179,7 +179,7 @@
     "#carol-invia:hover{background:#3477d0}",
     ".carol-icona{display:inline-flex;flex:none;line-height:0}",
     ".carol-icona svg{display:block;width:100%;height:100%}",
-    "#carol-bottone .carol-icona{width:25px;height:25px;transition:transform .3s ease}",
+    "#carol-bottone .carol-icona{width:28px;height:28px;transition:transform .3s ease}",
     ".carol-occhi{transform-origin:center;transform-box:fill-box;animation:carolOcchi 5s infinite}",
     "@keyframes carolOcchi{0%,91%,95%,100%{transform:scaleY(1)}93%{transform:scaleY(.13)}}",
     ".carol-avatar.pensando .carol-occhi{animation:carolPensa 1.1s ease-in-out infinite}",
