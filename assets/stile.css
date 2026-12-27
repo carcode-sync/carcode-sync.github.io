@@ -61,3 +61,22 @@ img{max-width:100%;height:auto}.feature-img,.app-image-link img,.scene img{heigh
 .lang-switch a[aria-current="true"]{text-decoration:underline;text-underline-offset:3px}
 .lang-switch a:hover{color:#fff}
 @media(max-width:760px){.lang-switch{position:absolute;top:20px;right:0}}
+
+/* Menu principale: fuori solo Home, le altre voci nel pannello */
+.nav nav.mainnav{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.nav nav.mainnav>a{padding:10px 11px}
+.menu-toggle{display:inline-flex;align-items:center;gap:9px;background:#14243a;border:1px solid var(--gold);color:var(--gold);font:inherit;font-size:13px;font-weight:700;line-height:1;padding:10px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.menu-toggle:hover{background:#1b2c44;color:#fff}
+.menu-toggle .menu-ico{display:inline-flex;flex-direction:column;justify-content:center;gap:3px}
+.menu-toggle .menu-ico span{display:block;width:18px;height:2px;background:currentColor;border-radius:2px}
+.nav .menu-panel{position:absolute;top:calc(100% + 12px);right:0;z-index:80;width:290px;max-width:calc(100vw - 24px);max-height:min(72vh,560px);overflow:auto;background:#0e1a2c;border:1px solid var(--gold);border-radius:13px;padding:10px;box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;transform:translateY(-6px);transition:opacity .22s ease,transform .22s ease}
+.nav .menu-panel[hidden]{display:none}
+.nav .menu-panel.open{opacity:1;transform:none}
+.menu-head{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 8px;color:var(--gold);font-weight:750;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.menu-close{background:none;border:0;color:var(--muted);font-size:19px;line-height:1;cursor:pointer;padding:4px 8px;border-radius:7px}
+.menu-close:hover{color:#fff;background:#1b2c44}
+.nav .menu-panel a{display:block;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;white-space:normal;border:0;min-height:0;text-align:left}
+.nav .menu-panel a:hover{background:#1b2c44;color:#fff}
+.nav .menu-panel a[aria-current=page]{background:#243951;color:var(--gold)}
+@media(max-width:760px){.nav nav.mainnav{display:flex;flex-wrap:nowrap;gap:8px;margin-top:12px}.nav nav.mainnav>a{padding:9px 10px;font-size:13px}.nav .menu-panel{width:min(300px,calc(100vw - 24px))}}
+@media(prefers-reduced-motion:reduce){.nav .menu-panel{transition:none}}
