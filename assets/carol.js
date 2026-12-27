@@ -2,7 +2,13 @@
    Motore a regole 100% statico nel browser: risponde SOLO con i
    fatti veri qui sotto (stessa base di cai_sito.py / carol_sito_base.json).
    Nessun servizio esterno, nessun costo, nessun dato raccolto.
-   Fuori base: rimando onesto a Contatti / Richiedi licenza. */
+   Fuori base: rimando onesto a Contatti / Richiedi licenza.
+   Icona: quella VERA di Carol nel programma (C-AI_Icona_Ufficiale /
+   C-AI_Riposo in app/html/ui-gpt/cai/ di Windows Hybrid), riprodotta
+   in SVG inline: sbatte le palpebre come nel programma e il bottone
+   fa i saltelli casuali del programma (animazioni di bridge.js).
+   Prima di rispondere Carol «pensa»: tre puntini dorati come
+   l'indicatore .cai-typing del programma. */
 (function () {
   "use strict";
 
@@ -171,8 +177,39 @@
     "#carol-input{flex:1;background:var(--bg,#0b1423);border:1px solid var(--line,#30435e);border-radius:9px;color:var(--text,#f1f5fb);padding:10px 12px;font-size:14.5px;min-width:0}",
     "#carol-invia{background:#2866bd;border:1px solid #467ed1;color:#fff;border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer}",
     "#carol-invia:hover{background:#3477d0}",
+    ".carol-icona{display:inline-flex;flex:none;line-height:0}",
+    ".carol-icona svg{display:block;width:100%;height:100%}",
+    "#carol-bottone .carol-icona{width:25px;height:25px;transition:transform .3s ease}",
+    ".carol-occhi{transform-origin:center;transform-box:fill-box;animation:carolOcchi 5s infinite}",
+    "@keyframes carolOcchi{0%,91%,95%,100%{transform:scaleY(1)}93%{transform:scaleY(.13)}}",
+    ".carol-avatar.pensando .carol-occhi{animation:carolPensa 1.1s ease-in-out infinite}",
+    "@keyframes carolPensa{0%,100%{opacity:1}50%{opacity:.35}}",
+    "#carol-bottone .carol-icona.anim-salto{animation:carolSalto .8s ease}",
+    "#carol-bottone .carol-icona.anim-giro{animation:carolGiro .9s ease}",
+    "#carol-bottone .carol-icona.anim-su{animation:carolSalSu 1s ease}",
+    "#carol-bottone .carol-icona.anim-giu{animation:carolGiu 1s ease}",
+    "@keyframes carolSalto{0%,100%{transform:translateY(0)}35%{transform:translateY(-9px)}70%{transform:translateY(0)}85%{transform:translateY(-3px)}}",
+    "@keyframes carolGiro{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-7deg)}65%{transform:rotate(7deg)}}",
+    "@keyframes carolSalSu{0%,100%{transform:translateY(0)}40%,70%{transform:translateY(-4px) scale(1.03)}}",
+    "@keyframes carolGiu{0%,100%{transform:translateY(0)}40%,70%{transform:translateY(4px) scale(.98)}}",
+    ".carol-riga{display:flex;gap:7px;align-items:flex-end;align-self:flex-start;max-width:94%}",
+    ".carol-riga .carol-msg{max-width:100%}",
+    ".carol-avatar{width:24px;height:24px;margin-bottom:2px}",
+    "#carol-testa .carol-avatar{width:32px;height:32px;margin-bottom:0}",
+    ".carol-typing{display:flex;gap:5px;align-items:center;background:var(--panel,#14243a);border:1px solid var(--line,#30435e);border-radius:12px;border-bottom-left-radius:4px;padding:13px 12px}",
+    ".carol-typing i{width:7px;height:7px;border-radius:50%;background:var(--gold,#f2c47e);display:block;animation:carolPuntini 1.1s infinite ease-in-out}",
+    ".carol-typing i:nth-child(2){animation-delay:.15s}",
+    ".carol-typing i:nth-child(3){animation-delay:.3s}",
+    "@keyframes carolPuntini{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}",
+    "@media (prefers-reduced-motion: reduce){.carol-occhi,.carol-typing i,#carol-bottone .carol-icona{animation:none!important}}",
     "@media (prefers-reduced-motion: no-preference){#carol-pannello.aperto{animation:carolSu .18s ease-out}@keyframes carolSu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}"
   ].join("\n");
+
+  /* Icona vera di Carol dal programma (C-AI_Icona_Ufficiale /
+     C-AI_Riposo, app/html/ui-gpt/cai/): quadrato blu notte #101D36,
+     arco «C» bianco #E8F4FF, occhi azzurri #387BFF. Gli occhi sono
+     nel gruppo .carol-occhi: sbattimento identico al programma. */
+  var ICONA = '<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carol"><rect x="10" y="10" width="140" height="140" rx="33" fill="#101D36"/><path d="M120 53 C116 45 110 41 100 41 H62 C48 41 40 49 40 63 V97 C40 111 48 119 62 119 H100 C110 119 116 115 120 107" fill="none" stroke="#E8F4FF" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><g class="carol-occhi"><rect x="64" y="67" width="11" height="25" rx="5.5" fill="#387BFF"/><rect x="92" y="67" width="11" height="25" rx="5.5" fill="#387BFF"/></g></svg>';
 
   function avvia() {
     if (document.getElementById("carol-widget")) return;
@@ -185,6 +222,7 @@
     root.innerHTML =
       '<div id="carol-pannello" role="dialog" aria-label="Chat con Carol">' +
         '<div id="carol-testa">' +
+          '<span class="carol-avatar carol-icona" aria-hidden="true">' + ICONA + '</span>' +
           '<div><div class="nome">Carol</div><div class="sotto">Assistente del sito CarCode — risponde solo con informazioni vere del sito</div></div>' +
           '<button id="carol-chiudi" type="button" aria-label="Chiudi la chat con Carol">&times;</button>' +
         '</div>' +
@@ -196,7 +234,7 @@
         '</form>' +
       '</div>' +
       '<button id="carol-bottone" type="button" aria-haspopup="dialog" aria-expanded="false">' +
-        '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>' +
+        '<span class="carol-icona" id="carol-icona-bottone" aria-hidden="true">' + ICONA + '</span>' +
         '<span>Chiedi a Carol</span>' +
       '</button>';
     document.body.appendChild(root);
@@ -225,7 +263,20 @@
         }
         d.appendChild(box);
       }
-      messaggi.appendChild(d);
+      if (chi === "carol") {
+        /* Riga con l'avatar vero di Carol accanto alla bolla. */
+        var riga = document.createElement("div");
+        riga.className = "carol-riga";
+        var av = document.createElement("span");
+        av.className = "carol-avatar carol-icona";
+        av.setAttribute("aria-hidden", "true");
+        av.innerHTML = ICONA;
+        riga.appendChild(av);
+        riga.appendChild(d);
+        messaggi.appendChild(riga);
+      } else {
+        messaggi.appendChild(d);
+      }
       messaggi.scrollTop = messaggi.scrollHeight;
     }
 
@@ -234,7 +285,32 @@
       if (!q) return;
       aggiungi(q, "utente", null);
       var r = carolRispondi(q);
-      setTimeout(function () { aggiungi(r.testo, "carol", r.links); }, 200);
+      /* «Carol sta pensando»: bolla con i tre puntini dorati, come
+         l'indicatore .cai-typing del programma; mentre aspetta,
+         gli occhi dell'avatar pulsano (stato Elaborazione del
+         programma). L'attesa e' breve e proporzionata alla
+         risposta; chiudere il pannello non la blocca: il
+         timeout sostituisce comunque i puntini con la risposta. */
+      var riga = document.createElement("div");
+      riga.className = "carol-riga";
+      var av = document.createElement("span");
+      av.className = "carol-avatar carol-icona pensando";
+      av.setAttribute("aria-hidden", "true");
+      av.innerHTML = ICONA;
+      var bol = document.createElement("div");
+      bol.className = "carol-typing";
+      bol.setAttribute("role", "status");
+      bol.setAttribute("aria-label", "Carol sta scrivendo");
+      bol.innerHTML = "<i></i><i></i><i></i>";
+      riga.appendChild(av);
+      riga.appendChild(bol);
+      messaggi.appendChild(riga);
+      messaggi.scrollTop = messaggi.scrollHeight;
+      var attesa = Math.min(1600, Math.max(900, 800 + r.testo.length * 3 + Math.random() * 250));
+      setTimeout(function () {
+        if (riga.parentNode) riga.parentNode.removeChild(riga);
+        aggiungi(r.testo, "carol", r.links);
+      }, attesa);
     }
 
     function apri() {
@@ -277,6 +353,27 @@
       input.value = "";
       input.focus();
     });
+
+    /* Saltelli di Carol come nel programma (bridge.js, muoviCai):
+       ogni 7–16 secondi l'icona del bottone fa un movimento a
+       sorpresa tra salto, giro, su e giu'. Pausa mentre il
+       pannello e' aperto (uso attivo: non deve distrarre) e
+       quando la pagina e' nascosta; mai con reduced-motion. */
+    var iconaBottone = document.getElementById("carol-icona-bottone");
+    var animazioni = ["anim-salto", "anim-giro", "anim-su", "anim-giu"];
+    if (iconaBottone && window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var muoviCarol = function () {
+        if (!document.hidden && !pannello.classList.contains("aperto") && iconaBottone.isConnected) {
+          var classe = animazioni[Math.floor(Math.random() * animazioni.length)];
+          for (var j = 0; j < animazioni.length; j++) iconaBottone.classList.remove(animazioni[j]);
+          void iconaBottone.offsetWidth;
+          iconaBottone.classList.add(classe);
+          setTimeout(function () { iconaBottone.classList.remove(classe); }, 1100);
+        }
+        setTimeout(muoviCarol, 7000 + Math.random() * 9000);
+      };
+      setTimeout(muoviCarol, 5000 + Math.random() * 6000);
+    }
   }
 
   if (document.readyState === "loading") {
