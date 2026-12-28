@@ -49,4 +49,31 @@ const samplePdf=document.createElement('button');samplePdf.textContent='Carica P
 const sampleLabel=document.createElement('button');sampleLabel.textContent='Compila etichetta di esempio';sampleLabel.type='button';$('labelForm').prepend(sampleLabel);sampleLabel.onclick=()=>{const o=db.orders.find(x=>x.id==='DEMO-102');if(!o){toast('Carica lo scenario dalla Dashboard prima di provare.');return}for(const [k,v] of Object.entries({recipient:o.recipient,address:o.address,postal:o.postal,city:o.city,tracking:'DEMO-GLS-102',courier:'GLS'}))$('l_'+k).value=v;toast('Esempio compilato. Analizza per vedere il caso ambiguo.');};
 document.addEventListener('fullscreenchange',()=>{$('fullScreen').textContent=document.fullscreenElement?'Esci da schermo intero':'Schermo intero';});
 
-</script><script src="assets/download-hybrid.js" defer></script></body></html>
+</script><script src="assets/download-hybrid.js" defer></script>
+<script>
+/* CARCODE_DEMO_FILE_INPUTS_DISABLED_20261228: la demo pubblica è solo navigabile. */
+window.addEventListener('DOMContentLoaded',()=>{
+  const blockFileTransfer=e=>{e.preventDefault();e.stopImmediatePropagation();};
+  document.addEventListener('dragover',blockFileTransfer,true);
+  document.addEventListener('drop',blockFileTransfer,true);
+  document.querySelectorAll('input[type="file"]').forEach(input=>{
+    input.disabled=true;
+    input.hidden=true;
+    input.removeAttribute('name');
+    input.setAttribute('aria-disabled','true');
+    input.value='';
+    input.remove();
+  });
+  const importButton=document.getElementById('importOrdersBtn');
+  if(importButton){importButton.disabled=true;importButton.textContent='Importazione disattivata nella demo';}
+  const restoreLabel=document.querySelector('#restoreDb')?.previousElementSibling;
+  if(restoreLabel?.tagName==='LABEL') restoreLabel.textContent='Ripristino backup disattivato nella demo';
+  document.querySelectorAll('.drop').forEach(zone=>{
+    zone.textContent='Caricamento file disattivato nella demo pubblica. Questa schermata è solo navigabile e usa dati dimostrativi.';
+    zone.setAttribute('aria-disabled','true');
+  });
+  const notice=document.querySelector('.notice');
+  if(notice){notice.textContent='DEMO SOLO NAVIGABILE — caricamento e ripristino file disattivati; nessun accesso a Google, motore operativo o archivio aziendale.';notice.setAttribute('role','status');}
+},{once:true});
+</script>
+</body></html>
