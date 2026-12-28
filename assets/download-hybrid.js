@@ -1,6 +1,6 @@
 /* Download Hybrid sempre all'ultima uscita, senza mostrare numeri di versione.
    Legge l'elenco pubblico delle uscite del canale Hybrid, sceglie per ogni
-   linea (Windows / Scanner / Pack) l'uscita piu recente che contiene il file
+   linea (Windows / Scanner / Pack / Carol) l'uscita piu recente che contiene il file
    cercato e riscrive i collegamenti. Se la verifica non riesce, restano i
    collegamenti scritti nelle pagine. */
 (function () {
@@ -9,7 +9,8 @@
     { nome: 'windows-setup', tag: /^v8\.5\.\d+-hybrid\.(\d+)$/, file: function (n) { return n === 'CarCode-Hybrid-Setup.exe'; }, href: /\/CarCode-Hybrid-Setup\.exe$/ },
     { nome: 'windows-zip', tag: /^v8\.5\.\d+-hybrid\.(\d+)$/, file: function (n) { return /^CarCode-Windows-Hybrid-\d+\.zip$/.test(n); }, href: /\/CarCode-Windows-Hybrid-\d+\.zip$/ },
     { nome: 'scanner', tag: /^v3\.0\.\d+-hybrid\.(\d+)$/, file: function (n) { return /^CarCode-Scanner-Hybrid-\d+\.apk$/.test(n); }, href: /\/CarCode-Scanner-Hybrid-\d+\.apk$/ },
-    { nome: 'pack', tag: /^v1\.\d+-hybrid\.(\d+)$/, file: function (n) { return /^CarCode-Pack-Hybrid-\d+\.apk$/.test(n); }, href: /\/CarCode-Pack-Hybrid-\d+\.apk$/ }
+    { nome: 'pack', tag: /^v1\.\d+-hybrid\.(\d+)$/, file: function (n) { return /^CarCode-Pack-Hybrid-\d+\.apk$/.test(n); }, href: /\/CarCode-Pack-Hybrid-\d+\.apk$/ },
+    { nome: 'carol', tag: /^v1\.0-hybrid\.(\d+)$/, file: function (n) { return /^CarCode-Carol-Hybrid-\d+\.apk$/.test(n); }, href: /\/CarCode-Carol-Hybrid-\d+\.apk$/ }
   ];
   function migliore(releases, linea) {
     var best = null, bestN = -1;
