@@ -56,6 +56,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   const blockFileTransfer=e=>{e.preventDefault();e.stopImmediatePropagation();};
   document.addEventListener('dragover',blockFileTransfer,true);
   document.addEventListener('drop',blockFileTransfer,true);
+  const restoreLabel=document.querySelector('#restoreDb')?.previousElementSibling;
   document.querySelectorAll('input[type="file"]').forEach(input=>{
     input.disabled=true;
     input.hidden=true;
@@ -66,7 +67,6 @@ window.addEventListener('DOMContentLoaded',()=>{
   });
   const importButton=document.getElementById('importOrdersBtn');
   if(importButton){importButton.disabled=true;importButton.textContent='Importazione disattivata nella demo';}
-  const restoreLabel=document.querySelector('#restoreDb')?.previousElementSibling;
   if(restoreLabel?.tagName==='LABEL') restoreLabel.textContent='Ripristino backup disattivato nella demo';
   document.querySelectorAll('.drop').forEach(zone=>{
     zone.textContent='Caricamento file disattivato nella demo pubblica. Questa schermata è solo navigabile e usa dati dimostrativi.';
