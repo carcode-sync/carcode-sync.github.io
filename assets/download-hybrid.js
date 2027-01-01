@@ -36,15 +36,20 @@
     });
     return LINEE.every(function (l) { return !!urls[l.nome]; });
   }
-  /* Sfoglia fino a 3 pagine del canale: con tante uscite, l'ultima di una
-     linea puo' finire oltre le prime 100 e non deve restare indietro. */
+  /* Sfoglia TUTTE le pagine del canale, fino all'ultima: si applicano i
+     collegamenti solo con l'elenco completo, scegliendo per ogni linea il
+     numero piu' alto davvero pubblicato. Fermarsi prima (appena ogni linea
+     ha un risultato qualsiasi) lascerebbe indietro le uscite che stanno
+     nelle pagine successive: e' successo con il Setup, fermo alla 86
+     mentre la 109 stava in seconda pagina. Se una pagina non si legge,
+     non si applica nulla e restano i collegamenti scritti nelle pagine. */
   function carica(pagina, raccolte) {
     return fetch(API + '&page=' + pagina, { headers: { Accept: 'application/vnd.github+json' } })
       .then(function (r) { if (!r.ok) throw new Error('canale non verificabile'); return r.json(); })
       .then(function (releases) {
-        if (!Array.isArray(releases)) return;
+        if (!Array.isArray(releases)) throw new Error('canale non verificabile');
         var tutte = raccolte.concat(releases);
-        if (applica(tutte) || releases.length < 100 || pagina >= 3) return;
+        if (releases.length < 100) { applica(tutte); return; }
         return carica(pagina + 1, tutte);
       });
   }
